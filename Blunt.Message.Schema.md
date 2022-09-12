@@ -38,3 +38,16 @@ Blunt fields | Ecto fields
  `{:array, :enum}` | `{:array, Ecto.Enum}`
  `{:array, type}` | `embeds_many or {:array, scalar_type}`
  `type` | `embeds_one or Ecto.Schema.field(type)`
+
+# `Blunt.ValueObject`
+
+Use as embeddable value object that lacks id.
+
+```elixir
+defmodule App.Location do
+  use Blunt.ValueObject, require_all_fields?: true, create_jason_encoders?: true
+
+  field :lat, :decimal
+  field :long, :decimal
+end
+```

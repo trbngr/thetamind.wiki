@@ -1,18 +1,36 @@
-# Blunt.Message.Schema.Fields
+# `Blunt.Message.Schema.Fields`
 
 - `embedded?` - true if `__schema__/2` defined
 
-# Blunt.Message.Schema.FieldDefinition
+# `Blunt.Message.Schema.FieldDefinition`
+
+`Config.schema_field_definitions` maps symbol to module using `define/2` (to avoid direct dependency?)
+```elixir
+config :blunt, schema_field_definitions: [App.MyFields]
+
+defmodule App.MyFields do
+  use Blunt.Message.Schema.FieldDefinition
+  def define(:icon, opts), do: {App.EmbeddedIcon, opts}
+end
+
+defmodule App.Command do
+  use Blunt.Command
+  field :sticker, :icon
+end
+
+```
 
 `@callback define(custom_type, opts :: keyword()) :: {ecto_type, opts :: keyword()}`
 
-## find_field_definition/2
+## `find_field_definition/2`
 
 - `Config.schema_field_definitions` -> `(type, opts) => {ecto_type, opts}`
 
-# Blunt.Message.Schema
 
-## generate/1
+# `Blunt.Message.Schema`
+
+## `generate/1`
+
 Blunt fields | Ecto fields
   ---    | ---
  `:binary_id` | `Ecto.Schema.field Ecto.UUID`
